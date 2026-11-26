@@ -155,7 +155,9 @@ export class RegistraTrigger implements INodeType {
 		const headers = this.getHeaderData() as IDataObject;
 		const body = this.getBodyData() as IDataObject;
 
-		if (secret && request.rawBody && !signed(secret, headers, request.rawBody)) {
+		// Fail closed: without the secret or the exact bytes nothing can be
+		// verified, and an unverified call must not start the workflow.
+		if (!secret || !request.rawBody || !signed(secret, headers, request.rawBody)) {
 			const response = this.getResponseObject();
 			response.status(401).send('Invalid signature');
 
