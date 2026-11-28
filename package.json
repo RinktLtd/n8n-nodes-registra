@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-registra",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "n8n nodes for Registra: extract data from documents, and trigger on extractions.",
   "keywords": [
     "n8n-community-node-package",
