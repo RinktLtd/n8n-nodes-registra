@@ -77,6 +77,8 @@ export class RegistraTrigger implements INodeType {
 				options: [
 					{ name: 'Extraction Completed', value: 'extraction.completed' },
 					{ name: 'Extraction Failed', value: 'extraction.failed' },
+					{ name: 'Extraction Validated', value: 'extraction.validated' },
+					{ name: 'Extraction Rejected', value: 'extraction.rejected' },
 					{ name: 'Batch Completed', value: 'batch.completed' },
 				],
 				default: ['extraction.completed'],
@@ -87,7 +89,7 @@ export class RegistraTrigger implements INodeType {
 				type: 'boolean',
 				default: true,
 				description:
-					"Whether each event carries the document's fields and tables. Off, it carries only the extraction's ID and status.",
+					"Whether each event carries the document's fields and tables, and a verdict's corrected values. Off, it carries the extraction without them; a verdict still carries its decision, reviewer, time, corrected field names and reason.",
 			},
 			{
 				displayName:
