@@ -89,7 +89,7 @@ export class RegistraTrigger implements INodeType {
 				type: 'boolean',
 				default: true,
 				description:
-					"Whether each event carries the document's fields and tables, and a verdict's corrected values. Off, it carries only the extraction's ID and status.",
+					"Whether each event carries the document's fields and tables, and a verdict's corrected values. Off, it carries the extraction without them; a verdict still carries its decision, reviewer, time, corrected field names and reason.",
 			},
 			{
 				displayName:
