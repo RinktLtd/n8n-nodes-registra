@@ -29,12 +29,15 @@ Leave **Document Type** empty to have Registra recognise the document.
 
 ### Registra Trigger
 
-Starts the workflow on `extraction.completed`, `extraction.failed` or
-`batch.completed`.
+Starts the workflow on `extraction.completed`, `extraction.failed`,
+`extraction.validated`, `extraction.rejected` or `batch.completed`.
 
 - When the workflow is activated, the node subscribes itself to Registra's
   webhooks. When the workflow is deactivated, it unsubscribes.
 - **Include Extracted Data** adds the fields and tables to each event.
+- `extraction.validated` and `extraction.rejected` are sent when a reviewer
+  decides a document; each adds `verdict` (decision, reviewer, decided_at,
+  corrected_fields, reason, and `corrections` with Include Extracted Data).
 - Every delivery's signature is checked ([Standard Webhooks](https://www.standardwebhooks.com/)).
   A request with a bad signature, or one more than 5 minutes old, is refused.
 - Registra only calls public https addresses, so the n8n instance must be
